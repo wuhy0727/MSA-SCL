@@ -1,0 +1,111 @@
+{
+  "data": {
+    "mosi_pkl": "data/mosei.pkl",
+    "frames_dir": "data/frames_mosei",
+    "num_classes": 2,
+    "label_names": [
+      "Negative",
+      "non-Negative"
+    ],
+    "label_verbalizers": [
+      [
+        "Negative"
+      ],
+      [
+        "Non-Negative",
+        "Positive",
+        "Neutral"
+      ]
+    ],
+    "binary_task": "neg_vs_nonneg"
+  },
+  "baseline": {
+    "d_model": 96,
+    "heads": 4,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "batch_size": 32,
+    "epochs": 40,
+    "patience": 8,
+    "reg_weight": 0.5,
+    "seeds": [
+      0,
+      1
+    ],
+    "round_r_mode": "mc_dropout",
+    "mc_samples": 10,
+    "audio_dim": 74,
+    "vision_dim": 35
+  },
+  "model": {
+    "name": "llava-hf/llava-1.5-7b-hf",
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "torch_dtype": "bfloat16",
+    "device_map": {
+      "": 0
+    },
+    "hf_endpoint": "https://huggingface.co",
+    "hf_home": "~/.cache/huggingface"
+  },
+  "lora": {
+    "enabled": true,
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "inference": {
+    "batch_size": 8,
+    "max_new_tokens": 48,
+    "use_frames": true,
+    "temperature": 0.0
+  },
+  "gate": {
+    "tau_I": 0.7,
+    "tau_R": 0.5,
+    "tau_J": 0.3,
+    "max_turns": 2,
+    "use_evidence": false
+  },
+  "arbitration": {
+    "method": "baseline",
+    "ckpt": "logs/baseline/seed0.pt",
+    "on_disagree": "abstain"
+  },
+  "calibration": {
+    "temperature_scaling": true
+  },
+  "dpo": {
+    "beta": 0.1,
+    "lr": 5e-06,
+    "epochs": 2,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "max_prompt_length": 256,
+    "max_length": 384,
+    "prompt_mode": "Q_only",
+    "t4_weight": 0.5,
+    "invert_preference": false,
+    "random_preference": false
+  },
+  "mandatory_ablation": [
+    "no_confidence",
+    "no_arbitration",
+    "no_revision",
+    "no_calibration",
+    "no_clt",
+    "Q_only_vs_Q_plus_I",
+    "invert_preference",
+    "random_preference",
+    "unimodal_text_only"
+  ]
+}

@@ -1,0 +1,33 @@
+# Raw data, model checkpoints, and generated artifacts are not committed.
+data/*
+!data/README.md
+runs/
+logs/
+outputs/
+cache/
+third_party/MMSA-master/
+third_party/*.zip
+*.pkl
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Python / IDE / OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
